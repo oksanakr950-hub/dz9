@@ -1,3 +1,11 @@
+import urllib.request
+import requests
+
+opener = urllib.request.build_opener()
+
+response = opener.open('https://next.privat24.ua/')
+print(response)
+
 dollar = 43.5
 
 try:
