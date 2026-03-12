@@ -1,16 +1,18 @@
-import urllib.request
 import requests
 
-opener = urllib.request.build_opener()
+response = requests.get("https://api.privatbank.ua/p24api/pubinfo?exchange&coursid=5")
+text = response.text
 
-response = opener.open('https://next.privat24.ua/')
-print(response)
+usdIndex = text.find('"USD"')
+saleIndex = text.find('"sale":"', usdIndex) + len('"sale":"')
+endIndex = text.find('"', saleIndex)
+usd = float(text[saleIndex:endIndex])
 
-dollar = 43.5
+print("Курс долара:", usd, "UAH")
 
-try:
-    uah = float(input("Введіть кількість валюти (грн): "))
-    UahInDollar = uah / dollar
-    print(f"{uah}₴ в доларах — {round(UahInDollar, 2)}$")
-except ValueError:
-    print("Будь ласка, вводьте тільки цифри.")
+def func():
+    grn = float(input("Введіть суму в гривнях: "))
+    dollar = grn / usd
+    print("Ваша сума в доларах:", round(dollar, 2), "$")
+
+func()
